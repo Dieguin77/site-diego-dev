@@ -40,6 +40,7 @@
     <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="tema-noite.css">
+    <link rel="stylesheet" href="atividades.css">
     <noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
 
     <!-- GA4 Consent Mode v2: padrão negado até aceite do banner LGPD -->
@@ -195,6 +196,14 @@
     <div class="bg-aurora" aria-hidden="true"></div>
     <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
+    <nav class="areas-bar" aria-label="Áreas de atuação">
+        <div class="container">
+            <a href="./" aria-current="page">Desenvolvimento</a>
+            <a href="consorcio/">Consórcio</a>
+            <a href="ingles/">Inglês</a>
+        </div>
+    </nav>
+
     <header class="site-header" id="topo">
         <div class="container header-wrap">
             <a class="brand" href="#topo" aria-label="DiegoDev, voltar ao topo"><img class="brand-logo" src="imagem/logo-diegodev.svg" alt="" width="57" height="38"></a>
@@ -231,6 +240,8 @@
             <a href="#provas">Provas</a>
             <a href="#faq">FAQ</a>
             <a href="#contato">Contato</a>
+            <a href="consorcio/">Consórcio</a>
+            <a href="ingles/">Inglês</a>
         </nav>
     </header>
 
@@ -457,6 +468,30 @@
                     </p>
                     </div>
                 </article>
+            </div>
+        </section>
+
+        <section class="section" id="outras-areas" aria-labelledby="outras-areas-title">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Também trabalho com</p>
+                    <h2 id="outras-areas-title">Além de sites, posso te ajudar com consórcio e inglês</h2>
+                    <p class="section-intro">O atendimento é o mesmo: direto comigo, pelo WhatsApp, com tudo explicado antes de você decidir.</p>
+                </div>
+                <div class="areas-grid">
+                    <a class="area-card reveal" data-track="home-area-consorcio" href="consorcio/">
+                        <span class="card-icon" aria-hidden="true"><i class="fas fa-house"></i></span>
+                        <h3>Consórcio</h3>
+                        <p>Planeje a compra do seu imóvel, carro ou moto sem pagar juros, com planos Servopa e Bradesco. Faço a simulação com você e mostro todos os custos.</p>
+                        <span class="area-link">Conhecer o consórcio <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                    <a class="area-card reveal" data-track="home-area-ingles" href="ingles/">
+                        <span class="card-icon" aria-hidden="true"><i class="fas fa-language"></i></span>
+                        <h3>Curso de inglês</h3>
+                        <p>Inglês para trabalho, viagem e estudos. Te ajudo a escolher o plano certo e a fazer a matrícula.</p>
+                        <span class="area-link">Conhecer o curso <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -720,7 +755,7 @@
                     <form id="leadForm" class="lead-form reveal" novalidate aria-label="Formulário de contato">
                         <div class="form-group">
                             <label for="nome">Seu nome</label>
-                            <input type="text" id="nome" name="nome" placeholder="Ex: João Silva" required autocomplete="name">
+                            <input type="text" id="nome" name="nome" data-label="Nome" placeholder="Ex: João Silva" required autocomplete="name">
                         </div>
                         <div class="form-group">
                             <label for="telefone">WhatsApp</label>
@@ -799,6 +834,11 @@
             </div>
 
             <p>DiegoDev © 2026 | Desenvolvimento web orientado a conversão.</p>
+            <nav class="footer-areas" aria-label="Áreas de atuação no rodapé">
+                <a href="./">Desenvolvimento</a>
+                <a href="consorcio/">Consórcio</a>
+                <a href="ingles/">Inglês</a>
+            </nav>
             <div class="footer-social">
                 <a href="https://www.linkedin.com/in/diegobatistt" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
                 <a href="https://github.com/Dieguin77" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>

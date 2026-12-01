@@ -333,22 +333,43 @@ function initSmoothScrollAndSpy() {
 
 // Cópia do lead por e-mail (FormSubmit), para não depender do visitante enviar a mensagem no WhatsApp.
 // Falha silenciosa: o fluxo do WhatsApp continua mesmo se o envio não funcionar.
-function sendLeadByEmail({ nome, telefone, tipo, detalhes }) {
+function sendLeadByEmail(area, campos) {
+    const nome = campos.Nome || '';
+    const assunto = area === 'Desenvolvimento'
+        ? `Novo lead do site: ${nome}`
+        : `Novo lead de ${area}: ${nome}`;
+
+    const respostas = {};
+    Object.entries(campos).forEach(([rotulo, valor]) => {
+        respostas[rotulo] = valor || 'Não informado';
+    });
+
     fetch('https://formsubmit.co/ajax/diegobatistt@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-            _subject: `Novo lead do site: ${nome}`,
+            _subject: assunto,
             _template: 'table',
             _captcha: 'false',
-            Nome: nome,
-            WhatsApp: telefone,
-            'Tipo de projeto': tipo || 'Não informado',
-            'Objetivo principal': detalhes || 'Não informado',
+            'Área': area,
+            ...respostas,
             'Versão do teste A/B': localStorage.getItem('lp_ab_variant_hero') || 'NA'
         }),
         keepalive: true
     }).catch(() => {});
+}
+
+// Lê os campos do formulário na ordem em que aparecem.
+// O rótulo vem de data-label ou do <label> do campo.
+function readLeadFields(form) {
+    const campos = {};
+    form.querySelectorAll('input[name], select[name], textarea[name]').forEach((field) => {
+        const label = field.dataset.label
+            || form.querySelector(`label[for="${field.id}"]`)?.textContent.trim()
+            || field.name;
+        campos[label] = field.value.trim();
+    });
+    return campos;
 }
 
 function initLeadForm() {
@@ -371,7 +392,7 @@ function initLeadForm() {
         const nome = document.getElementById('nome')?.value.trim() || '';
         const telefone = document.getElementById('telefone')?.value.trim() || '';
         const tipo = document.getElementById('tipo')?.value.trim() || '';
-        const detalhes = document.getElementById('detalhes')?.value.trim() || '';
+        const area = form.dataset.area || 'Desenvolvimento';
 
         let valid = true;
         const missing = [];
@@ -384,20 +405,19 @@ function initLeadForm() {
         if (announcer) announcer.textContent = '';
 
         trackEvent('lead_form_submit', {
+            area,
             tipo_projeto: tipo || 'nao_informado'
         });
 
-        sendLeadByEmail({ nome, telefone, tipo, detalhes });
+        const campos = readLeadFields(form);
+        sendLeadByEmail(area, campos);
 
         const message = [
-            'Ola Diego! Vim pela landing page e quero um orcamento.',
+            form.dataset.waIntro || 'Ola Diego! Vim pela landing page e quero um orcamento.',
             '',
-            `Nome: ${nome}`,
-            `WhatsApp: ${telefone}`,
-            `Tipo de projeto: ${tipo || 'Nao informado'}`,
-            `Objetivo principal: ${detalhes || 'Nao informado'}`,
+            ...Object.entries(campos).map(([rotulo, valor]) => `${rotulo}: ${valor || 'Nao informado'}`),
             '',
-            'Pode me enviar os proximos passos?'
+            form.dataset.waOutro || 'Pode me enviar os proximos passos?'
         ].join('\n');
 
         const whatsappUrl = `https://wa.me/553384251297?text=${encodeURIComponent(message)}`;
@@ -409,8 +429,13 @@ function initLeadForm() {
             const originalHTML = submitBtn.innerHTML;
             submitBtn.disabled = true;
             submitBtn.classList.add('btn-success');
-            submitBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Proposta enviada! Verifique seu WhatsApp';
-            if (announcer) announcer.textContent = 'Proposta enviada com sucesso! Verifique seu WhatsApp em instantes.';
+            const successText = form.dataset.successText || 'Proposta enviada! Verifique seu WhatsApp';
+            submitBtn.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> ${successText}`;
+            if (announcer) {
+                announcer.textContent = form.dataset.successText
+                    ? `${successText}.`
+                    : 'Proposta enviada com sucesso! Verifique seu WhatsApp em instantes.';
+            }
             setTimeout(() => {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('btn-success');

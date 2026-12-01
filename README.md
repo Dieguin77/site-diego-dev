@@ -6,7 +6,11 @@
 ![GitHub Pages](https://img.shields.io/badge/hosted-GitHub%20Pages-222?logo=github&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-Landing page comercial de portfólio, criada para apresentar serviços de desenvolvimento web, projetos entregues e captar leads qualificados via WhatsApp.
+Site comercial do Diego com três áreas de atuação, cada uma com página própria e captação de leads via WhatsApp:
+
+- **Desenvolvimento** (`/`): landing pages, sites institucionais e sistemas web, com portfólio e preços
+- **Consórcio** (`/consorcio/`): tipos de consórcio, como funciona e pedido de simulação
+- **Curso de inglês** (`/ingles/`): objetivos, como funciona e contato para matrícula
 
 ## 🌐 Projeto Online
 
@@ -33,11 +37,15 @@ https://diegodev.dev.br
 ## Estrutura do Projeto
 
 ```
-├── index.html          # Landing page principal
-├── servicos.html         # Página de serviços
-├── contato.html           # Página de contato
-├── script.js                # Menu mobile, teste A/B, tracking, FAQ, scroll-spy, formulário, LGPD
+├── index.html          # Página principal (Desenvolvimento)
+├── consorcio/index.html  # Página de consórcio
+├── ingles/index.html     # Página do curso de inglês
+├── servicos.html         # Redireciona para #servicos
+├── contato.html           # Redireciona para #contato
+├── script.js                # Menu mobile, teste A/B, tracking, FAQ, scroll-spy, formulário (as 3 páginas), LGPD
 ├── style.css                  # Estilos, tokens visuais e animações
+├── tema-noite.css               # Tema visual atual (preto, vermelho e azul da logo)
+├── atividades.css               # Barra das 3 áreas, cartões de área e passo a passo
 ├── imagem/                      # Screenshots dos projetos do portfólio e identidade visual
 ├── sitemap.xml / robots.txt       # SEO
 └── CNAME                            # Domínio customizado do GitHub Pages
