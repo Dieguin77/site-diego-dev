@@ -54,6 +54,6 @@ Cada `init*` verifica se o elemento existe antes de agir, então o mesmo arquivo
 
 - **Nunca use travessões** ("—" ou "–") em textos, `alt`, comentários ou README, nem traços decorativos no design (barrinhas antes de rótulos, sublinhado no menu). Use vírgula, dois pontos, ponto, "|" ou "a" ("5 a 10 dias").
 - Nada com cara de feito por IA: sem brilho neon, gradientes chamativos, 3D ou emoji em cada linha. Use fotos e prints reais.
-- **Consórcio**: o Diego é representante de uma administradora ainda não informada. Não cite administradora, taxas nem prometa data de contemplação sem ele passar os dados.
+- **Consórcio**: o Diego atende pela Unicon, que vende planos das administradoras Servopa e Bradesco (Bradesco Consórcios). Cite as três só pelo nome, em texto, sem logos (não há autorização de uso de marca). Não cite taxas nem prometa data de contemplação sem ele passar os dados.
 - **Inglês**: não cite a marca do curso até ele confirmar que pode.
 - Os arquivos não rastreados `imagem/prova social *.png` ficam fora dos commits de propósito.
