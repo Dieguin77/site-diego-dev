@@ -53,7 +53,11 @@
     transition: border-color 0.2s ease;
 }
 
-.area-card:hover { border-color: color-mix(in srgb, var(--text) 24%, transparent); }
+.area-card:hover { border-color: var(--muted); }
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+    .area-card:hover { border-color: color-mix(in srgb, var(--text) 24%, transparent); }
+}
 
 .area-card h3 { font-size: 1.25rem; }
 .area-card p { color: var(--muted); }
@@ -107,11 +111,15 @@
     display: grid;
     place-items: center;
     margin-bottom: 14px;
-    border: 1px solid color-mix(in srgb, var(--red) 65%, transparent);
+    border: 1px solid var(--red);
     border-radius: 50%;
     font-family: var(--font-mono);
     font-weight: 700;
     color: var(--text);
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+    .step-num { border-color: color-mix(in srgb, var(--red) 65%, transparent); }
 }
 
 .step-card h3 {
