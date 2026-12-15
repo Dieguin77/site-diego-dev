@@ -333,8 +333,7 @@ function initSmoothScrollAndSpy() {
 
 // Cópia do lead por e-mail (FormSubmit), para não depender do visitante enviar a mensagem no WhatsApp.
 // Falha silenciosa: o fluxo do WhatsApp continua mesmo se o envio não funcionar.
-function sendLeadByEmail(area, campos) {
-    const nome = campos.Nome || '';
+function sendLeadByEmail(area, campos, nome) {
     const assunto = area === 'Desenvolvimento'
         ? `Novo lead do site: ${nome}`
         : `Novo lead de ${area}: ${nome}`;
@@ -410,14 +409,14 @@ function initLeadForm() {
         });
 
         const campos = readLeadFields(form);
-        sendLeadByEmail(area, campos);
+        sendLeadByEmail(area, campos, nome);
 
         const message = [
-            form.dataset.waIntro || 'Ola Diego! Vim pela landing page e quero um orcamento.',
+            form.dataset.waIntro || 'Olá Diego! Vim pela landing page e quero um orçamento.',
             '',
-            ...Object.entries(campos).map(([rotulo, valor]) => `${rotulo}: ${valor || 'Nao informado'}`),
+            ...Object.entries(campos).map(([rotulo, valor]) => `${rotulo}: ${valor || 'Não informado'}`),
             '',
-            form.dataset.waOutro || 'Pode me enviar os proximos passos?'
+            form.dataset.waOutro || 'Pode me enviar os próximos passos?'
         ].join('\n');
 
         const whatsappUrl = `https://wa.me/553384251297?text=${encodeURIComponent(message)}`;
@@ -460,7 +459,8 @@ function initLGPD() {
 
     banner.addEventListener('keydown', (e) => {
         if (e.key === 'Tab') { e.preventDefault(); acceptBtn.focus(); }
-        if (e.key === 'Escape') { localStorage.setItem('lgpd_accepted', '1'); banner.hidden = true; }
+        // Esc só fecha o aviso nesta visita. Aceitar de verdade é clicar em "Entendido".
+        if (e.key === 'Escape') { banner.hidden = true; }
     });
 
     acceptBtn.addEventListener('click', () => {
