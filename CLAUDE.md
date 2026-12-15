@@ -48,7 +48,7 @@ Cada `init*` verifica se o elemento existe antes de agir, então o mesmo arquivo
 
 - Cada página tem `canonical` próprio e JSON-LD no `<head>`. O JSON-LD `FAQPage` repete o texto das perguntas visíveis: ao editar o FAQ, edite os dois.
 - Página nova precisa entrar no `sitemap.xml` (atualize `lastmod`). Depois do merge, o sitemap é reenviado no Google Search Console.
-- O `og:image` da página inicial é SVG, que WhatsApp e Facebook não mostram na prévia.
+- O `og:image` da página inicial é `imagem/og-cover.jpg` (1200x630, JPG porque WhatsApp e Facebook não mostram SVG na prévia). A arte usa a foto `diego-perfil.jpg` e o logo, sem preços nem números de projetos, para a prévia não ficar velha (o WhatsApp guarda a imagem em cache). Ao mudar o texto da arte, gere o JPG de novo e mantenha abaixo de 300 KB. As páginas de consórcio e inglês usam o logo quadrado `logo-diegodev-512.png` como card pequeno. O `og-cover.svg` antigo não é mais usado.
 
 ## Regras de conteúdo do Diego
 
