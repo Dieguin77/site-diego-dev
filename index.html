@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desenvolvedor Web Full Stack | Landing Pages de Alta Conversão | DiegoDev</title>
-    <meta name="description" content="Desenvolvedor web full stack para empresas e profissionais no Brasil e exterior. Criação de landing pages, sites institucionais e sistemas web com foco em conversão e performance.">
-    <meta name="keywords" content="desenvolvedor web, desenvolvedor web minas gerais, desenvolvedor web governador valadares, criacao de sites, landing page, site institucional, desenvolvimento web brasil">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="author" content="DiegoDev">
+    <title>Diego Batista Gomes | Desenvolvedor Full Stack Júnior</title>
+    <meta name="description" content="Portfólio de Diego Batista Gomes, desenvolvedor full stack júnior em Governador Valadares, MG: sistemas web e sites de clientes publicados, com código no GitHub.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Diego Batista Gomes">
     <meta name="theme-color" content="#0b0c0e">
     <link rel="canonical" href="https://diegodev.dev.br/">
     <link rel="icon" type="image/svg+xml" href="imagem/logo-diegodev.svg">
@@ -17,19 +16,18 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="DiegoDev">
-    <meta property="og:title" content="Desenvolvedor Web Full Stack | Landing Pages e Sites de Alta Conversão - DiegoDev">
-    <meta property="og:description" content="Transforme seu site em um canal de vendas com estratégia, design e performance.">
+    <meta property="og:title" content="Diego Batista Gomes | Desenvolvedor Full Stack Júnior">
+    <meta property="og:description" content="Portfólio de Diego Batista Gomes, desenvolvedor full stack júnior em Governador Valadares, MG: sistemas web e sites de clientes publicados, com código no GitHub.">
     <meta property="og:url" content="https://diegodev.dev.br/">
-    <meta property="og:image" content="https://diegodev.dev.br/imagem/og-cover.jpg">
+    <meta property="og:image" content="https://diegodev.dev.br/imagem/og-portfolio.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Diego Batista, desenvolvedor web, ao lado do texto: landing pages e sites que levam o cliente direto para o seu WhatsApp">
-
+    <meta property="og:image:alt" content="Diego Batista Gomes, desenvolvedor full stack júnior: sistemas web e sites publicados">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Desenvolvedor Web Full Stack | Landing Pages e Sites de Alta Conversão - DiegoDev">
-    <meta name="twitter:description" content="Criação de sites, landing pages e sistemas web com foco em conversão e performance.">
-    <meta name="twitter:image" content="https://diegodev.dev.br/imagem/og-cover.jpg">
+    <meta name="twitter:title" content="Diego Batista Gomes | Desenvolvedor Full Stack Júnior">
+    <meta name="twitter:description" content="Portfólio de Diego Batista Gomes, desenvolvedor full stack júnior em Governador Valadares, MG: sistemas web e sites de clientes publicados, com código no GitHub.">
+    <meta name="twitter:image" content="https://diegodev.dev.br/imagem/og-portfolio.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,6 +41,11 @@
     <link rel="stylesheet" href="tema-noite.css">
     <link rel="stylesheet" href="atividades.css">
     <noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+    <link rel="stylesheet" href="portfolio.css">
+    <script>
+        // Links antigos para preços e dúvidas continuam funcionando.
+        if (/^#(precos|servicos|faq)$/.test(location.hash)) location.replace('servicos.html' + location.hash);
+    </script>
 
     <!-- GA4 Consent Mode v2: padrão negado até aceite do banner LGPD -->
     <script>
@@ -65,145 +68,49 @@
         gtag('config', 'G-18HRSQXSXP');
     </script>
 
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "@id": "https://diegodev.dev.br/#professionalservice",
-            "name": "DiegoDev",
-            "url": "https://diegodev.dev.br/",
-            "description": "Desenvolvimento de landing pages, sites institucionais e sistemas web com foco em conversão e performance.",
-            "areaServed": ["Minas Gerais", "Brasil", "Worldwide"],
-            "telephone": "+553384251297",
-            "email": "diegobatistt@gmail.com",
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Governador Valadares",
-                "addressRegion": "MG",
-                "addressCountry": "BR"
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://diegodev.dev.br/#diego",
+                "name": "Diego Batista Gomes",
+                "jobTitle": "Desenvolvedor Full Stack Júnior",
+                "url": "https://diegodev.dev.br/",
+                "image": "https://diegodev.dev.br/imagem/diego-perfil.jpg",
+                "email": "diegobatistt@gmail.com",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Governador Valadares",
+                    "addressRegion": "MG",
+                    "addressCountry": "BR"
+                },
+                "sameAs": [
+                    "https://www.linkedin.com/in/diegobatistt",
+                    "https://github.com/Dieguin77"
+                ],
+                "knowsAbout": [
+                    "JavaScript",
+                    "TypeScript",
+                    "React",
+                    "Node.js",
+                    "PostgreSQL"
+                ]
             },
-            "sameAs": [
-                "https://www.linkedin.com/in/diegobatistt",
-                "https://github.com/Dieguin77"
-            ],
-            "serviceType": [
-                "Landing Pages",
-                "Sites Institucionais",
-                "Sistemas Web",
-                "Integrações"
-            ]
-        }
-        </script>
-
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "Organization",
-                    "name": "DiegoDev",
-                    "url": "https://diegodev.dev.br/",
-                    "logo": "https://diegodev.dev.br/imagem/logo-diegodev-512.png",
-                    "sameAs": [
-                        "https://www.linkedin.com/in/diegobatistt",
-                        "https://github.com/Dieguin77"
-                    ],
-                    "contactPoint": {
-                        "@type": "ContactPoint",
-                        "contactType": "sales",
-                        "telephone": "+553384251297",
-                        "email": "diegobatistt@gmail.com",
-                        "availableLanguage": ["pt-BR"]
-                    }
-                },
-                {
-                    "@type": "WebSite",
-                    "name": "DiegoDev",
-                    "url": "https://diegodev.dev.br/",
-                    "inLanguage": "pt-BR"
-                }
-            ]
-        }
-        </script>
-
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Qual é o prazo médio de entrega?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Landing pages ficam prontas em até 7 dias e sites institucionais em até 14 dias, desde que os textos e as fotos cheguem no prazo. Aplicativos e sistemas de pequeno porte para empresas levam de 30 a 45 dias, conforme o escopo. O prazo é combinado antes de começar."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Você atende empresas e profissionais autônomos?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Sim. O projeto é adaptado para cada contexto, seja B2B, B2C, negócios locais ou posicionamento pessoal."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Você oferece manutenção após a entrega?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Sim. A Landing Page e o Site Institucional já incluem 1 ano de domínio, hospedagem e manutenção, com alterações simples de texto, fotos, telefone e preços. Depois do primeiro ano, a renovação é combinada à parte."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Como funciona o pagamento?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Modelo padrão: 50% na aprovação da proposta e 50% na entrega. Em projetos maiores, avaliamos parcelamento."
-                    }
-                }
-            ]
-        }
-        </script>
-
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "@id": "https://diegodev.dev.br/#diego",
-            "name": "Diego",
-            "jobTitle": "Desenvolvedor Web Full Stack",
-            "url": "https://diegodev.dev.br/",
-            "email": "diegobatistt@gmail.com",
-            "telephone": "+553384251297",
-            "sameAs": [
-                "https://www.linkedin.com/in/diegobatistt",
-                "https://github.com/Dieguin77"
-            ],
-            "worksFor": {
-                "@type": "Organization",
+            {
+                "@type": "WebSite",
                 "name": "DiegoDev",
-                "url": "https://diegodev.dev.br/"
+                "url": "https://diegodev.dev.br/",
+                "inLanguage": "pt-BR"
             }
-        }
-        </script>
+        ]
+    }
+    </script>
 </head>
 <body>
-    <a class="skip-link" href="#contato">Pular para contato</a>
+    <a class="skip-link" href="#sistemas">Pular para os projetos</a>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-    <div class="bg-beams" aria-hidden="true"></div>
-    <div class="bg-noise" aria-hidden="true"></div>
-    <div class="bg-aurora" aria-hidden="true"></div>
-    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-
-    <nav class="areas-bar" aria-label="Áreas de atuação">
-        <div class="container">
-            <a href="./" aria-current="page">Desenvolvimento</a>
-            <a href="consorcio/">Consórcio</a>
-            <a href="ingles/">Inglês</a>
-        </div>
-    </nav>
 
     <header class="site-header" id="topo">
         <div class="container header-wrap">
@@ -216,465 +123,262 @@
             </button>
 
             <nav class="desktop-nav" aria-label="Navegação principal">
-                <a href="#hero">Início</a>
-                <a href="#servicos">Serviços</a>
-                <a href="#precos">Preços</a>
-                <a href="#problema-solucao">Problema x Solução</a>
+                <a href="#sistemas">Projetos</a>
+                <a href="#sites">Sites</a>
                 <a href="#sobre">Sobre</a>
-                <a href="#provas">Provas</a>
-                <a href="#faq">FAQ</a>
+                <a href="#tecnologias">Tecnologias</a>
                 <a href="#contato">Contato</a>
+                <a href="servicos.html">Serviços</a>
             </nav>
 
-            <a class="btn btn-primary btn-header" href="https://wa.me/553384251297?text=Olá+Diego!+Quero+atrair+mais+clientes+com+um+site+de+alta+conversão." target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                Falar com especialista
+            <a class="btn btn-secondary btn-header" data-track="cabecalho-curriculo" href="curriculo/Diego-Batista-Curriculo.pdf" download>
+                <i class="fas fa-download" aria-hidden="true"></i>
+                Currículo
             </a>
         </div>
 
         <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
-            <a href="#hero">Início</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#precos">Preços</a>
-            <a href="#problema-solucao">Problema x Solução</a>
+            <a href="#sistemas">Projetos</a>
+            <a href="#sites">Sites</a>
             <a href="#sobre">Sobre</a>
-            <a href="#provas">Provas</a>
-            <a href="#faq">FAQ</a>
+            <a href="#tecnologias">Tecnologias</a>
             <a href="#contato">Contato</a>
+            <a href="servicos.html">Serviços</a>
         </nav>
     </header>
 
     <main>
-        <section class="hero section" id="hero" aria-labelledby="heroHeadline">
-            <div class="container hero-grid">
-                <div class="hero-copy reveal">
-                    <p class="eyebrow">Estratégia + Design + Conversão</p>
-                    <h1 id="heroHeadline">Enquanto você espera, seus concorrentes fecham os clientes que <span>seriam seus</span>.</h1>
-                    <p class="tech-line">STACK FOCADA EM PERFORMANCE / UX / SEO TÉCNICO</p>
-                    <p class="lead" id="heroSubheadline">Crio landing pages e sites de alta conversão que geram leads qualificados todos os dias. Cada projeto tem atendimento direto, prazo combinado e suporte depois da entrega.</p>
-
+        <section class="section inicio" id="inicio" aria-labelledby="inicio-titulo">
+            <div class="container inicio-grade">
+                <div class="inicio-texto reveal">
+                    <p class="eyebrow">Desenvolvedor Full Stack Júnior</p>
+                    <h1 id="inicio-titulo">Diego Batista Gomes</h1>
+                    <p class="lead">Crio sites e sistemas web do front end ao banco de dados. Estudo Sistemas para Internet no IFES e já publiquei projetos para clientes no Brasil e em Portugal.</p>
                     <div class="hero-ctas">
-                        <a class="btn btn-primary" id="heroPrimaryCta" data-track="hero-primary-cta" href="#contato">Solicitar orçamento</a>
-                        <a class="btn btn-secondary" data-track="hero-secondary-cta" href="#precos">Ver preços</a>
+                        <a class="btn btn-primary" data-track="inicio-ver-projetos" href="#sistemas">Ver projetos</a>
+                        <a class="btn btn-secondary" data-track="inicio-falar" href="#contato">Falar comigo</a>
+                        <a class="btn btn-secondary" data-track="inicio-curriculo" href="curriculo/Diego-Batista-Curriculo.pdf" download><i class="fas fa-download" aria-hidden="true"></i> Baixar currículo</a>
                     </div>
-
-                    <div class="trust-inline">
-                        <span><i class="fas fa-circle-check" aria-hidden="true"></i> Resposta em até 2h úteis</span>
-                        <span><i class="fas fa-circle-check" aria-hidden="true"></i> 10 projetos publicados</span>
-                        <span><i class="fas fa-circle-check" aria-hidden="true"></i> Pagamento em 2 etapas (50% + 50%)</span>
-                    </div>
+                    <p class="inicio-local">Governador Valadares, MG</p>
                 </div>
-
-                <aside class="hero-card reveal" aria-label="Destaques do serviço">
-                    <h3>O que você recebe</h3>
-                    <ul>
-                        <li><i class="fas fa-chart-line" aria-hidden="true"></i> Estrutura orientada a conversão</li>
-                        <li><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> Performance mobile em primeiro lugar</li>
-                        <li><i class="fas fa-magnifying-glass" aria-hidden="true"></i> SEO técnico básico e indexação</li>
-                        <li><i class="fas fa-rocket" aria-hidden="true"></i> Entrega rápida e suporte pós-lançamento</li>
-                    </ul>
-                    <a class="btn btn-primary btn-full" data-track="hero-diagnostico-whatsapp" href="https://wa.me/553384251297?text=Olá+Diego!+Quero+receber+um+diagnóstico+do+meu+site." target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                        Pedir diagnóstico rápido
-                    </a>
-                </aside>
+                <img class="inicio-foto" src="imagem/diego-perfil.jpg" alt="Diego Batista Gomes" width="640" height="763" decoding="async">
             </div>
         </section>
 
-        <section class="metrics section-sm" aria-label="Métricas de autoridade">
-            <div class="container metrics-grid">
-                <article class="metric-item reveal">
-                    <strong class="metric-number" data-target="10">0</strong>
-                    <span>Projetos publicados</span>
-                </article>
-                <article class="metric-item reveal">
-                    <strong class="metric-number" data-target="3">0</strong>
-                    <span>Anos de experiência</span>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="servicos" aria-labelledby="servicos-title">
+        <section class="section soft-bg" id="sistemas" aria-labelledby="sistemas-titulo">
             <div class="container">
                 <div class="section-heading reveal">
-                    <p class="eyebrow">Serviços sob medida</p>
-                    <h2 id="servicos-title">Soluções sob medida para transformar seu site em um ativo de vendas</h2>
+                    <p class="eyebrow">Projetos</p>
+                    <h2 id="sistemas-titulo">Sistemas web</h2>
+                    <p class="section-intro">Aplicações publicadas, com o código aberto no GitHub.</p>
                 </div>
-                <div class="service-grid">
-                    <article class="service-card reveal">
-                        <h3>Desenvolvimento de Landing Pages</h3>
-                        <p>Páginas orientadas a conversão para campanhas, lançamentos e captação de leads qualificados.</p>
-                        <ul>
-                            <li>Estrutura de oferta e prova social</li>
-                            <li>Arquitetura focada em decisão rápida</li>
-                            <li>Integração com WhatsApp e formulários</li>
-                        </ul>
-                    </article>
-                    <article class="service-card reveal">
-                        <h3>Sites Institucionais</h3>
-                        <p>Presença digital premium para construir confiança e gerar oportunidades comerciais.</p>
-                        <ul>
-                            <li>Posicionamento de marca com autoridade</li>
-                            <li>UX clara para leitura e escaneabilidade</li>
-                            <li>Base técnica pronta para crescimento</li>
-                        </ul>
-                    </article>
-                    <article class="service-card reveal">
-                        <h3>Sistemas Web e Integrações</h3>
-                        <p>Desenvolvimento de soluções sob medida e integrações com APIs para automatizar processos.</p>
-                        <ul>
-                            <li>Dashboards, painéis e fluxos internos</li>
-                            <li>Integrações com CRM, pagamento e atendimento</li>
-                            <li>Escalabilidade e manutenção contínua</li>
-                        </ul>
-                    </article>
-                    <article class="service-card reveal">
-                        <h3>Otimização de Performance</h3>
-                        <p>Refatoração de sites lentos para melhorar velocidade, experiência e taxa de conversão.</p>
-                        <ul>
-                            <li>Correções de gargalo de carregamento</li>
-                            <li>Melhorias de mobile e acessibilidade</li>
-                            <li>Plano técnico de evolução</li>
-                        </ul>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="precos" aria-labelledby="precos-title">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Planos e preços</p>
-                    <h2 id="precos-title">Preço fechado, sem surpresa</h2>
-                    <p class="section-intro">Os dois planos já incluem domínio, hospedagem e manutenção por 1 ano. Você paga 50% para começar e 50% na entrega.</p>
-                </div>
-                <div class="pricing-grid">
-                    <article class="service-card price-card reveal">
-                        <h3>Landing Page</h3>
-                        <p class="price-value"><small>R$</small>297</p>
-                        <p class="price-sub">Uma página completa que apresenta o seu serviço e leva o cliente direto para o seu WhatsApp.</p>
-                        <ul class="price-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Página única, rápida e pensada para o celular</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Botão de WhatsApp e localização no mapa</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Configurada para aparecer no Google</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> 1 ano de domínio .com.br no seu nome</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Hospedagem e manutenção por 1 ano</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Pronta em até 7 dias após receber textos e fotos</li>
-                        </ul>
-                        <a class="btn btn-primary btn-full" data-track="precos-landing-page" href="https://wa.me/553384251297?text=Olá+Diego!+Quero+a+Landing+Page+de+R%24+297." target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                            Quero minha landing page
-                        </a>
-                    </article>
-                    <article class="service-card price-card featured reveal">
-                        <span class="price-badge">Mais completo</span>
-                        <h3>Site Institucional</h3>
-                        <p class="price-value"><small>R$</small>750</p>
-                        <p class="price-sub">Site com até 5 páginas para passar confiança e mostrar tudo o que a sua empresa oferece.</p>
-                        <ul class="price-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Até 5 páginas (Início, Sobre, Serviços, Galeria e Contato)</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Botão de WhatsApp em todas as páginas</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Configurado para aparecer no Google</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> 1 ano de domínio .com.br no seu nome</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Hospedagem e manutenção por 1 ano</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Pronto em até 14 dias após receber textos e fotos</li>
-                        </ul>
-                        <a class="btn btn-primary btn-full" data-track="precos-site-institucional" href="https://wa.me/553384251297?text=Olá+Diego!+Quero+o+Site+Institucional+de+R%24+750." target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                            Quero meu site institucional
-                        </a>
-                    </article>
-                </div>
-                <p class="pricing-note reveal">Manutenção inclui alterações simples de texto, fotos, telefone e preços. Apps e sistemas de pequeno porte para empresas levam de 30 a 45 dias, e o valor depende do escopo: eu ajusto a proposta ao seu orçamento. Precisa disso, de loja virtual ou de algo sob medida? <a href="#contato">Peça um orçamento</a>.</p>
-            </div>
-        </section>
-
-        <section class="section soft-bg" id="problema-solucao" aria-labelledby="problema-solucao-title">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Problema x Solução</p>
-                    <h2 id="problema-solucao-title">Seu site pode estar afastando clientes sem você perceber</h2>
-                    <p class="section-intro">
-                        Quando a experiência é ruim, o visitante não avisa. Ele fecha a aba e vai para quem entrega mais clareza,
-                        velocidade e confiança.
-                    </p>
-                </div>
-
-                <div class="problem-solution-grid">
-                    <article class="problem-card reveal" aria-labelledby="problema-title">
-                        <h3 id="problema-title">O custo silencioso de um site lento e genérico</h3>
-                        <ul>
-                            <li><i class="fas fa-xmark" aria-hidden="true"></i> Carregamento lento reduz atenção e derruba conversão.</li>
-                            <li><i class="fas fa-xmark" aria-hidden="true"></i> Design sem autoridade enfraquece sua credibilidade.</li>
-                            <li><i class="fas fa-xmark" aria-hidden="true"></i> Estrutura confusa faz o lead desistir antes do contato.</li>
-                            <li><i class="fas fa-xmark" aria-hidden="true"></i> Sem estratégia, você paga tráfego e perde oportunidade.</li>
-                        </ul>
-                    </article>
-
-                    <article class="solution-card reveal" aria-labelledby="solucao-title">
-                        <h3 id="solucao-title">Como meu código transforma visita em oportunidade</h3>
-                        <ul>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Performance otimizada para manter o usuário na página.</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Design premium com narrativa clara e foco em decisão.</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Estrutura orientada a conversão em cada bloco da jornada.</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Mobile-first e SEO técnico para escala sustentável.</li>
-                        </ul>
-                    </article>
-                </div>
-
-                <div class="section-cta-inline reveal">
-                    <p>Cada dia com um site fraco é dinheiro deixado na mesa para o concorrente. Vamos virar esse jogo?</p>
-                    <a class="btn btn-primary" data-track="problema-solucao-cta" href="#contato">Quero meu diagnóstico gratuito</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="stack" aria-labelledby="stack-title">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Tecnologia</p>
-                    <h2 id="stack-title">Tecnologia moderna para o seu site abrir rápido e funcionar bem no celular</h2>
-                    <p class="section-intro">São ferramentas atuais, usadas no mercado. Você não precisa entender de código: eu cuido da parte técnica.</p>
-                </div>
-                <ul class="stack-grid stack-compact" aria-label="Principais tecnologias">
-                    <li class="stack-chip reveal">HTML5</li>
-                    <li class="stack-chip reveal">CSS3</li>
-                    <li class="stack-chip reveal">JavaScript</li>
-                    <li class="stack-chip reveal">React</li>
-                    <li class="stack-chip reveal">Node.js</li>
-                    <li class="stack-chip reveal">Supabase</li>
-                    <li class="stack-chip reveal">Vercel</li>
-                    <li class="stack-chip reveal">AWS</li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="section soft-bg" id="sobre" aria-labelledby="sobre-title">
-            <div class="container">
-                <article class="about-card about-com-foto reveal">
-                    <img class="about-foto" src="imagem/diego-perfil.jpg" alt="Diego Batista, desenvolvedor web" width="640" height="763" loading="lazy" decoding="async">
-                    <div class="about-texto">
-                    <p class="eyebrow">Sobre mim</p>
-                    <h2 id="sobre-title">Desenvolvedor focado em qualidade técnica, prazo e impacto real no negócio</h2>
-                    <p>
-                        Sou o Diego, desenvolvedor full stack com cerca de 3 anos de experiência criando landing pages,
-                        sites institucionais e sistemas web para advogados, empresas, eventos e consultores.
-                    </p>
-                    <p>
-                        Trabalho com visão estratégica: cada decisão de UX e cada linha de código são orientadas para
-                        aumentar confiança, melhorar experiência e converter visitas em oportunidades reais. Você fala
-                        direto comigo, do primeiro contato ao suporte depois da entrega.
-                    </p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="outras-areas" aria-labelledby="outras-areas-title">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Também trabalho com</p>
-                    <h2 id="outras-areas-title">Além de sites, posso te ajudar com consórcio e inglês</h2>
-                    <p class="section-intro">O atendimento é o mesmo: direto comigo, pelo WhatsApp, com tudo explicado antes de você decidir.</p>
-                </div>
-                <div class="areas-grid">
-                    <a class="area-card reveal" data-track="home-area-consorcio" href="consorcio/">
-                        <span class="card-icon" aria-hidden="true"><i class="fas fa-house"></i></span>
-                        <h3>Consórcio</h3>
-                        <p>Planeje a compra do seu imóvel, carro ou moto sem pagar juros, com planos Servopa e Bradesco. Faço a simulação com você e mostro todos os custos.</p>
-                        <span class="area-link">Conhecer o consórcio <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </a>
-                    <a class="area-card reveal" data-track="home-area-ingles" href="ingles/">
-                        <span class="card-icon" aria-hidden="true"><i class="fas fa-language"></i></span>
-                        <h3>Curso de inglês</h3>
-                        <p>Inglês para trabalho, viagem e estudos. Te ajudo a escolher o plano certo e a fazer a matrícula.</p>
-                        <span class="area-link">Conhecer o curso <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="provas" aria-labelledby="provas-title">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Resultados e prova social</p>
-                    <h2 id="provas-title">Projetos reais, resultados consistentes e confiança de clientes</h2>
-                    <p class="section-intro">
-                        Sites reais, no ar, em nichos como advocacia, construção, eventos e consultoria. Cada entrega é desenhada
-                        para gerar percepção de valor e aumentar a taxa de contato qualificado.
-                    </p>
-                </div>
-
-                <div class="authority-strip reveal" aria-label="Indicadores de autoridade">
-                    <article>
-                        <strong>10</strong>
-                        <span>Projetos publicados</span>
-                    </article>
-                    <article>
-                        <strong>Até 7 dias</strong>
-                        <span>Prazo de uma landing page</span>
-                    </article>
-                    <article>
-                        <strong>50% + 50%</strong>
-                        <span>Entrada e entrega, sem surpresas</span>
-                    </article>
-                </div>
-
-                <!-- Destaque principal -->
-                <article class="featured-project reveal" aria-labelledby="featured-title">
-                    <div class="featured-project-image">
-                        <span class="featured-badge">
-                            <i class="fas fa-star" aria-hidden="true"></i> Projeto em Destaque
-                        </span>
-                        <div class="screenshot-frame">
-                            <img src="imagem/print-tocando-pra-valer.jpg" alt="Tocando Pra Valer, plataforma musical para músicos e ministérios de louvor" loading="lazy" width="1280" height="720">
-                        </div>
-                    </div>
-                    <div class="featured-project-content">
-                        <p class="eyebrow">Sistema Web Completo</p>
-                        <h3 id="featured-title">Tocando Pra Valer</h3>
-                        <p class="featured-desc">
-                            Plataforma web desenvolvida para músicos e ministérios de louvor, oferecendo acesso a cifras,
-                            letras de músicas e ferramentas musicais integradas.
-                        </p>
-                        <ul class="featured-features" aria-label="Funcionalidades">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Busca Global de músicas</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Sistema de Cifras</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Upload de Cifras</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Painel de Revisão</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Notificações por E-mail</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Afinador Digital</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Metrônomo</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Piano Virtual</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Responsivo</li>
-                        </ul>
-                        <div class="featured-tech" aria-label="Tecnologias utilizadas">
-                            <span>React</span>
-                            <span>JavaScript</span>
-                            <span>Vite</span>
-                            <span>React Router</span>
-                            <span>EmailJS</span>
-                            <span>Git</span>
-                            <span>GitHub</span>
-                            <span>Vercel</span>
-                        </div>
-                        <div class="featured-actions">
-                            <a class="btn btn-primary" data-track="featured-ver-projeto" href="https://tocando-pra-valer3-0.vercel.app" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                Ver Projeto
-                            </a>
-                            <a class="btn btn-secondary" data-track="featured-ver-codigo" href="https://github.com/Dieguin77/tocando-pra-valer-3" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-github" aria-hidden="true"></i>
-                                Ver Código
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <div class="other-projects-label reveal" aria-hidden="true">
-                    <span>Outros projetos</span>
-                </div>
-
-                <div class="portfolio-grid">
-                    <article class="portfolio-card reveal">
-                        <div class="card-image">
-                            <img src="imagem/esli.jpg" alt="Site para advogado previdenciário Dr. Esli Silva" loading="lazy" width="1280" height="800">
-                        </div>
-                        <div>
-                            <h3>Advocacia Previdenciária</h3>
-                            <p>Landing page de autoridade para advogado com foco em captação de clientes via INSS.</p>
-                            <a href="https://eslisilvaadvocacia.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Acessar site: Advocacia Previdenciária Dr. Esli Silva">Acessar site</a>
+                <div class="projetos">
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/everlabs.jpg" alt="Quadro de tarefas em colunas: a fazer, em progresso, em revisão e concluído, em tema escuro" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>Everlabs Task Manager</h3>
+                            <p>Gerenciador de tarefas em quadro Kanban, feito para um desafio técnico. Login com JWT e perfis de acesso, API em Node.js documentada com Swagger e banco PostgreSQL.</p>
+                            <p class="projeto-nota">Para testar: admin@demo.com, senha demo12345. O servidor é gratuito e o primeiro acesso pode levar até 1 minuto.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>React</li><li>Redux Toolkit</li><li>TypeScript</li><li>Node.js</li><li>Prisma</li><li>PostgreSQL</li><li>Docker</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://everlabs-fullstack.vercel.app" data-track="projeto-ver-everlabs" aria-label="Ver online: Everlabs Task Manager" target="_blank" rel="noopener noreferrer">Ver online</a>
+                                <a href="https://github.com/Dieguin77/everlabs-fullstack" data-track="projeto-codigo-everlabs" aria-label="Código no GitHub: Everlabs Task Manager" target="_blank" rel="noopener noreferrer">Código</a>
+                            </div>
                         </div>
                     </article>
-                    <article class="portfolio-card reveal">
-                        <div class="card-image">
-                            <img src="imagem/decoracompany.png" alt="Site para Gesso Decoracompany - Drywall e Gesso" loading="lazy" width="1280" height="800">
-                        </div>
-                        <div>
-                            <h3>Gesso & Drywall</h3>
-                            <p>Site institucional para empresa de gesso e drywall de alto padrão em Teixeira de Freitas, BA.</p>
-                            <a href="https://gessodecoracompany.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Acessar site: Gesso Decoracompany">Acessar site</a>
-                        </div>
-                    </article>
-                    <article class="portfolio-card reveal">
-                        <div class="card-image">
-                            <img src="imagem/welding.png" alt="CR Welding - Projeto internacional de construção industrial" loading="lazy" width="1280" height="800">
-                        </div>
-                        <div>
-                            <h3>Projeto Internacional</h3>
-                            <p>Site em inglês para empresa de construção industrial e soldagem de estruturas metálicas.</p>
-                            <a href="https://dieguin77.github.io/Celio-Welding/" target="_blank" rel="noopener noreferrer" aria-label="Acessar site: CR Welding, construção industrial">Acessar site</a>
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/umadgov.jpg" alt="Página do evento UMADGOV com o número 2027 em destaque e botões para a galeria de 2026" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>UMADGOV</h3>
+                            <p>Site do evento UMADGOV, em Governador Valadares. Em 2026 fiz o sistema de encomenda da camisa oficial, com PIX, cartão e painel administrativo. Hoje mostra a galeria de 2026 e anuncia 2027.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Vercel</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://umadgov.com.br" data-track="projeto-ver-umadgov" aria-label="Ver online: UMADGOV" target="_blank" rel="noopener noreferrer">Ver online</a>
+                                <a href="https://github.com/Dieguin77/umadgov-2026" data-track="projeto-codigo-umadgov" aria-label="Código no GitHub: UMADGOV" target="_blank" rel="noopener noreferrer">Código</a>
+                            </div>
                         </div>
                     </article>
-                    <article class="portfolio-card reveal">
-                        <div class="card-image">
-                            <img src="imagem/print-pr-gladston.jpg" alt="Projeto para autor e palestrante" loading="lazy" width="1280" height="800">
-                        </div>
-                        <div>
-                            <h3>Autor e Palestrante</h3>
-                            <p>Página orientada a posicionamento de marca e venda de mentoria.</p>
-                            <a href="https://gladstonfreire.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Acessar site: Gladston Freire, autor e palestrante">Acessar site</a>
-                        </div>
-                    </article>
-                    <article class="portfolio-card reveal">
-                        <div class="card-image">
-                            <img src="imagem/home-rucilan.jpeg" alt="Rucirlan, consultor de consórcios e investimentos" loading="lazy" width="1280" height="800">
-                        </div>
-                        <div>
-                            <h3>Consultor de Consórcios</h3>
-                            <p>Site para consultor multimarcas de consórcios e investimentos com foco em geração de leads.</p>
-                            <a href="https://dieguin77.github.io/rucirlan/" target="_blank" rel="noopener noreferrer" aria-label="Acessar site: Rucirlan, consultor de consórcios">Acessar site</a>
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/tocando.jpg" alt="Página inicial do Tocando Pra Valer com o título Domine o instrumento e toque com alma" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>Tocando Pra Valer</h3>
+                            <p>Plataforma gratuita para músicos: aulas em vídeo, cifras, afinador, metrônomo, piano virtual e envio de cifras com revisão antes de publicar.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>React</li><li>JavaScript</li><li>Vite</li><li>Tailwind CSS</li><li>Vercel</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://tocando-pra-valer3-0.vercel.app" data-track="projeto-ver-tocando" aria-label="Ver online: Tocando Pra Valer" target="_blank" rel="noopener noreferrer">Ver online</a>
+                                <a href="https://github.com/Dieguin77/tocando-pra-valer-3" data-track="projeto-codigo-tocando" aria-label="Código no GitHub: Tocando Pra Valer" target="_blank" rel="noopener noreferrer">Código</a>
+                            </div>
                         </div>
                     </article>
-                    <article class="portfolio-card reveal">
-                        <div class="card-image">
-                            <img src="imagem/umadgov-2026.jpeg" alt="UMADGOV 2026 - sistema de venda das camisas oficiais do evento" loading="lazy" width="1280" height="800">
-                        </div>
-                        <div>
-                            <h3>UMADGOV 2026</h3>
-                            <p>Sistema web para venda das camisas oficiais do evento, com geração de PIX e painel administrativo.</p>
-                            <a href="https://umadgov.com.br" target="_blank" rel="noopener noreferrer" aria-label="Acessar site: UMADGOV 2026">Acessar site</a>
-                        </div>
-                    </article>
-                    <article class="portfolio-card reveal">
-                        <div class="card-image">
-                            <img src="imagem/sistema-lista-tarefas.png" alt="Sistema de Lista de Tarefas com CRUD e reordenação" loading="lazy" width="1280" height="800">
-                        </div>
-                        <div>
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/tarefas.jpg" alt="Tabela de tarefas com custo, data limite e botões para editar, excluir e reordenar" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
                             <h3>Lista de Tarefas</h3>
-                            <p>API REST própria para gestão de tarefas, com CRUD completo, reordenação por drag-and-drop e persistência em banco de dados.</p>
-                            <a href="https://sistema-tarefas-app.fly.dev/" target="_blank" rel="noopener noreferrer" aria-label="Acessar site: Sistema de Lista de Tarefas">Acessar site</a>
-                        </div>
-                    </article>
-                    <article class="portfolio-card reveal">
-                        <div class="card-image">
-                            <img src="imagem/everlabs-fullstack.jpeg" alt="Everlabs Full Stack - sistema de gestão de tarefas Kanban" loading="lazy" width="1280" height="800">
-                        </div>
-                        <div>
-                            <h3>Everlabs Full Stack</h3>
-                            <p>Sistema fullstack de gestão de tarefas estilo Kanban, com autenticação JWT e Clean Architecture.</p>
-                            <a href="https://everlabs-fullstack.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Acessar site: Everlabs Full Stack">Acessar site</a>
-                        </div>
-                    </article>
-                    <article class="portfolio-card reveal">
-                        <div class="card-image">
-                            <img src="imagem/banner-rosi-medina.jpg" alt="Banner de divulgação para a confeitaria Caseirinhos Gourmet" loading="lazy" width="1280" height="800">
-                        </div>
-                        <div>
-                            <h3>Caseirinhos Gourmet</h3>
-                            <p>Peça de design para divulgação de confeitaria artesanal, com identidade visual e cardápio de bolos gourmet.</p>
-                            <a href="https://instagram.com/caseirinhos_comproposito" target="_blank" rel="noopener noreferrer" aria-label="Ver no Instagram: Caseirinhos Gourmet">Ver no Instagram</a>
+                            <p>API REST própria com cadastro, edição, exclusão e reordenação de tarefas por arrastar ou pelas setas, com os dados salvos em SQLite.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>Node.js</li><li>Express</li><li>SQLite</li><li>Docker</li><li>Fly.io</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://sistema-tarefas-app.fly.dev/" data-track="projeto-ver-tarefas" aria-label="Ver online: Lista de Tarefas" target="_blank" rel="noopener noreferrer">Ver online</a>
+                                <a href="https://github.com/Dieguin77/sistema-lista-tarefas" data-track="projeto-codigo-tarefas" aria-label="Código no GitHub: Lista de Tarefas" target="_blank" rel="noopener noreferrer">Código</a>
+                            </div>
                         </div>
                     </article>
                 </div>
+            </div>
+        </section>
 
-                <div class="reviews-block">
-                    <div class="section-heading reveal">
-                        <p class="eyebrow">Avaliações de clientes</p>
-                        <h3 class="reviews-title">O que dizem sobre meu trabalho</h3>
-                        <p class="section-intro">Prints das avaliações 5 estrelas que clientes deixaram no meu perfil do Google.</p>
+        <section class="section" id="sites" aria-labelledby="sites-titulo">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Trabalhos entregues</p>
+                    <h2 id="sites-titulo">Sites para clientes</h2>
+                    <p class="section-intro">Em todos, fiz o layout, o código e a publicação.</p>
+                </div>
+                <div class="projetos projetos-tres">
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/motrinpipes.jpg" alt="Site da Motrinpipes com o título Montagens técnicas de tubagem industrial e soldadura" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>Motrinpipes</h3>
+                            <p>Empresa portuguesa de tubagem industrial e soldadura. Site em português, inglês e francês, com serviços, projetos e pedido de orçamento.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://motrinpipes.com" data-track="projeto-ver-motrinpipes" aria-label="Ver online: Motrinpipes" target="_blank" rel="noopener noreferrer">Ver online</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/mariano.jpg" alt="Site da Mariano com o título Soldaduras industriais e foto de um soldador" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>Mariano</h3>
+                            <p>Soldaduras industriais em Portugal. Site em português, inglês e francês, com galeria de trabalhos e formulário de contato.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://marianosoldaduras.com" data-track="projeto-ver-mariano" aria-label="Ver online: Mariano" target="_blank" rel="noopener noreferrer">Ver online</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/welding.jpg" alt="Site da CR Welding com foto de tubulação industrial" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>CR Welding</h3>
+                            <p>Construção industrial e soldagem. Site de várias páginas em português, inglês e holandês, com serviços, projetos e contato.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://dieguin77.github.io/Celio-Welding/" data-track="projeto-ver-welding" aria-label="Ver online: CR Welding" target="_blank" rel="noopener noreferrer">Ver online</a>
+                                <a href="https://github.com/Dieguin77/Celio-Welding" data-track="projeto-codigo-welding" aria-label="Código no GitHub: CR Welding" target="_blank" rel="noopener noreferrer">Código</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/honorio.jpg" alt="Site do consultor Honório com o título Realize seu sonho de forma inteligente" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>Honório Consórcios</h3>
+                            <p>Consultor multimarcas de consórcios. Formulário de simulação que leva o pedido pronto para o WhatsApp.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://honorioconsorcio.com.br" data-track="projeto-ver-honorio" aria-label="Ver online: Honório Consórcios" target="_blank" rel="noopener noreferrer">Ver online</a>
+                                <a href="https://github.com/Dieguin77/rucirlan" data-track="projeto-codigo-honorio" aria-label="Código no GitHub: Honório Consórcios" target="_blank" rel="noopener noreferrer">Código</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/esli.jpg" alt="Site do advogado Esli Silva com foto e botão para falar no WhatsApp" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>Dr. Esli Silva</h3>
+                            <p>Advogado previdenciário em São Mateus, ES. Áreas de atuação, dúvidas frequentes e contato pelo WhatsApp.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://eslisilvaadvocacia.com.br/" data-track="projeto-ver-esli" aria-label="Ver online: Dr. Esli Silva" target="_blank" rel="noopener noreferrer">Ver online</a>
+                                <a href="https://github.com/Dieguin77/landing-page-esli-silva" data-track="projeto-codigo-esli" aria-label="Código no GitHub: Dr. Esli Silva" target="_blank" rel="noopener noreferrer">Código</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/gladston.jpg" alt="Site de Gladston Freire com foto em um púlpito e botões para pregações e convite" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>Gladston Freire</h3>
+                            <p>Ministro, escritor e advogado. Pregações em vídeo, convite pelo WhatsApp e blog com artigos publicados pelo Sanity.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Sanity</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://dieguin77.github.io/gladston-freire/" data-track="projeto-ver-gladston" aria-label="Ver online: Gladston Freire" target="_blank" rel="noopener noreferrer">Ver online</a>
+                                <a href="https://github.com/Dieguin77/gladston-freire" data-track="projeto-codigo-gladston" aria-label="Código no GitHub: Gladston Freire" target="_blank" rel="noopener noreferrer">Código</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="projeto reveal">
+                        <img src="imagem/projetos/gesso.jpg" alt="Site da Decora Company com o título Transforme seu ambiente com sofisticação" width="960" height="600" loading="lazy" decoding="async">
+                        <div class="projeto-texto">
+                            <h3>Gesso Decoracompany</h3>
+                            <p>Drywall e gesso em Teixeira de Freitas, BA. Serviços, galeria de fotos e vídeos e orçamento pelo WhatsApp.</p>
+                            <ul class="projeto-tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                            <div class="projeto-links">
+                                <a href="https://dieguin77.github.io/gesso-decoracompany/" data-track="projeto-ver-gesso" aria-label="Ver online: Gesso Decoracompany" target="_blank" rel="noopener noreferrer">Ver online</a>
+                                <a href="https://github.com/Dieguin77/gesso-decoracompany" data-track="projeto-codigo-gesso" aria-label="Código no GitHub: Gesso Decoracompany" target="_blank" rel="noopener noreferrer">Código</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section soft-bg" id="sobre" aria-labelledby="sobre-titulo">
+            <div class="container sobre-grade">
+                <div class="reveal">
+                    <p class="eyebrow">Sobre mim</p>
+                    <h2 id="sobre-titulo">Do front end ao banco de dados</h2>
+                    <p>Sou desenvolvedor web freelancer desde abril de 2024. Uso React e TypeScript no front end e Node.js no back end, e cuido do projeto até ele estar no ar.</p>
+                    <p>Faço sites para pequenos negócios: layout, código, publicação no domínio e manutenção. Estou aberto a vagas de desenvolvedor e a novos projetos.</p>
+                </div>
+                <div class="formacao reveal">
+                    <h3>Formação</h3>
+                    <ul>
+                        <li><strong>Tecnologia em Sistemas para Internet</strong><span>IFES, conclusão prevista para 2027</span></li>
+                        <li><strong>AWS re/Start Graduate</strong><span>Amazon Web Services, 2026</span></li>
+                        <li><strong>NoSQL com MongoDB; Programação Python e C</strong><span>Cursos do IFES, 2026</span></li>
+                        <li><strong>Técnico em Segurança do Trabalho</strong><span>Samatec, 2019</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="tecnologias" aria-labelledby="tecnologias-titulo">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Tecnologias</p>
+                    <h2 id="tecnologias-titulo">O que uso nos projetos</h2>
+                </div>
+                <div class="grupos">
+                    <div class="grupo reveal">
+                        <h3>Front end</h3>
+                        <ul class="projeto-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>Vite</li></ul>
                     </div>
-                    <div class="testimonial-grid review-prints">
+                    <div class="grupo reveal">
+                        <h3>Back end</h3>
+                        <ul class="projeto-tags"><li>Node.js</li><li>Express</li><li>PHP</li><li>APIs REST</li><li>Prisma</li><li>JWT</li></ul>
+                    </div>
+                    <div class="grupo reveal">
+                        <h3>Bancos de dados</h3>
+                        <ul class="projeto-tags"><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Supabase</li></ul>
+                    </div>
+                    <div class="grupo reveal">
+                        <h3>Publicação</h3>
+                        <ul class="projeto-tags"><li>Git e GitHub</li><li>GitHub Actions</li><li>Docker</li><li>Vercel</li><li>Netlify</li><li>Fly.io</li><li>GitHub Pages</li></ul>
+                    </div>
+                    <div class="grupo reveal">
+                        <h3>Em estudo</h3>
+                        <ul class="projeto-tags"><li>NestJS</li><li>AWS</li><li>MongoDB</li><li>Python</li><li>C</li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section soft-bg" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+            <div class="container reviews-block">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">Avaliações de clientes</p>
+                    <h2 id="avaliacoes-titulo">O que dizem sobre meu trabalho</h2>
+                    <p class="section-intro">Prints das avaliações 5 estrelas que clientes deixaram no meu perfil do Google.</p>
+                </div>
+                <div class="testimonial-grid review-prints">
                         <figure class="testimonial-card review-card review-print reveal">
                             <img src="imagem/avaliacao-esli.png" alt="Avaliação 5 estrelas de Esli Silva no Google: Excelente profissional, atendimento 5 estrelas com certeza. Recomendo." width="902" height="180" loading="lazy" decoding="async">
                         </figure>
@@ -688,103 +392,17 @@
                             <img src="imagem/avaliacao-wagner.png" alt="Avaliação 5 estrelas de Wagner Gomes dos Santos no Google, sem comentário escrito" width="890" height="130" loading="lazy" decoding="async">
                         </figure>
                     </div>
-                    <div class="section-cta-inline reveal">
-                        <p>Quer ser o próximo cliente satisfeito? Conte sobre seu projeto e receba uma proposta.</p>
-                        <a class="btn btn-primary" data-track="reviews-cta" href="#contato">Solicitar orçamento</a>
-                    </div>
-                </div>
             </div>
         </section>
 
-        <section class="section soft-bg" id="faq" aria-labelledby="faq-title">
+        <section class="section" id="contato" aria-labelledby="contato-titulo">
             <div class="container">
                 <div class="section-heading reveal">
-                    <p class="eyebrow">Perguntas frequentes</p>
-                    <h2 id="faq-title">Tire dúvidas sobre prazo, manutenção e investimento</h2>
+                    <p class="eyebrow">Contato</p>
+                    <h2 id="contato-titulo">Vamos conversar</h2>
+                    <p class="section-intro">Sobre uma vaga ou um projeto, é só chamar por um destes canais. Precisa de um site para o seu negócio? <a class="link-texto" href="servicos.html">Veja os serviços e preços</a>.</p>
                 </div>
-                <div class="faq-list">
-                    <article class="faq-item reveal">
-                        <button class="faq-question" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
-                            Qual é o prazo médio de entrega?
-                            <i class="fas fa-plus" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
-                            <p>Landing pages ficam prontas em até 7 dias e sites institucionais em até 14 dias, desde que os textos e as fotos cheguem no prazo. Aplicativos e sistemas de pequeno porte para empresas levam de 30 a 45 dias, conforme o escopo. O prazo é combinado antes de começar.</p>
-                        </div>
-                    </article>
-                    <article class="faq-item reveal">
-                        <button class="faq-question" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
-                            Você atende empresas e profissionais autônomos?
-                            <i class="fas fa-plus" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
-                            <p>Sim. O projeto é adaptado para cada contexto, seja B2B, B2C, negócios locais ou posicionamento pessoal.</p>
-                        </div>
-                    </article>
-                    <article class="faq-item reveal">
-                        <button class="faq-question" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
-                            Você oferece manutenção após a entrega?
-                            <i class="fas fa-plus" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
-                            <p>Sim. A Landing Page e o Site Institucional já incluem 1 ano de domínio, hospedagem e manutenção, com alterações simples de texto, fotos, telefone e preços. Depois do primeiro ano, a renovação é combinada à parte.</p>
-                        </div>
-                    </article>
-                    <article class="faq-item reveal">
-                        <button class="faq-question" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
-                            Como funciona o pagamento?
-                            <i class="fas fa-plus" aria-hidden="true"></i>
-                        </button>
-                        <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
-                            <p>Modelo padrão: 50% na aprovação da proposta e 50% na entrega. Em projetos maiores, avaliamos parcelamento.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="contato" aria-labelledby="contato-title">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Vamos conversar</p>
-                    <h2 id="contato-title">Conte sobre seu projeto e receba uma proposta</h2>
-                    <p class="section-intro">Preencha o formulário e receba uma proposta diretamente no seu WhatsApp em até 2h úteis.</p>
-                </div>
-                <div class="contact-grid">
-                    <form id="leadForm" class="lead-form reveal" novalidate aria-label="Formulário de contato">
-                        <div class="form-group">
-                            <label for="nome">Seu nome</label>
-                            <input type="text" id="nome" name="nome" data-label="Nome" placeholder="Ex: João Silva" required autocomplete="name">
-                        </div>
-                        <div class="form-group">
-                            <label for="telefone">WhatsApp</label>
-                            <input type="tel" id="telefone" name="telefone" placeholder="(00) 9 0000-0000" required autocomplete="tel">
-                        </div>
-                        <div class="form-group">
-                            <label for="tipo">Tipo de projeto</label>
-                            <select id="tipo" name="tipo">
-                                <option value="">Selecione o tipo...</option>
-                                <option value="Landing Page">Landing Page</option>
-                                <option value="Site Institucional">Site Institucional</option>
-                                <option value="Sistema Web">Sistema Web</option>
-                                <option value="Otimização de Performance">Otimização de Performance</option>
-                                <option value="Outro">Outro</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="detalhes">Objetivo principal</label>
-                            <textarea id="detalhes" name="detalhes" rows="4" placeholder="Ex: Preciso de uma landing page para captar clientes para minha clínica..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full" data-track="lead-form-submit">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                            Enviar proposta pelo WhatsApp
-                        </button>
-                        <p class="form-note">Resposta em até 2h úteis &bull; Sem compromisso</p>
-                        <p class="form-note">Ao enviar, seus dados são encaminhados ao WhatsApp e ao e-mail do Diego (via FormSubmit) apenas para responder ao seu pedido.</p>
-                        <p id="formAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
-                    </form>
-
-                    <div class="contact-info reveal">
+                <div class="contact-info contatos-linha reveal">
                         <a class="contact-card" href="https://wa.me/553384251297" target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-whatsapp" aria-hidden="true"></i>
                             <div>
@@ -814,30 +432,17 @@
                             </div>
                         </a>
                     </div>
-                </div>
             </div>
         </section>
-
     </main>
 
     <footer class="site-footer">
         <div class="container footer-wrap">
-            <div class="final-cta reveal">
-                <p class="eyebrow">Vamos conversar</p>
-                <h2>Pronto para ter um site que gera contatos?</h2>
-                <p>Você recebe um plano claro para tirar a ideia do papel com performance, design cuidadoso e foco em conversão. Resposta em até 2h úteis.</p>
-                <a class="btn btn-primary" data-track="footer-final-whatsapp" href="https://wa.me/553384251297?text=Olá+Diego!+Quero+um+orçamento+para+uma+landing+page." target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                    Solicitar orçamento
-                </a>
-            </div>
-
             <div class="footer-linha">
-                <p>DiegoDev © 2026 | Desenvolvimento web orientado a conversão.</p>
-                <nav class="footer-areas" aria-label="Áreas de atuação no rodapé">
-                    <a href="./">Desenvolvimento</a>
-                    <a href="consorcio/">Consórcio</a>
-                    <a href="ingles/">Inglês</a>
+                <p>Diego Batista Gomes © 2026</p>
+                <nav class="footer-areas" aria-label="Links do rodapé">
+                    <a href="servicos.html">Serviços e preços</a>
+                    <a href="https://github.com/Dieguin77/site-diego-dev" target="_blank" rel="noopener noreferrer">Código deste site</a>
                 </nav>
             </div>
             <div class="footer-social">
@@ -848,12 +453,12 @@
         </div>
     </footer>
 
-    <a href="https://wa.me/553384251297?text=Olá+Diego!+Vi+seu+site+e+quero+atrair+mais+clientes." class="whatsapp-float" data-track="float-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <a href="https://wa.me/553384251297?text=Olá+Diego!+Vi+seu+portfólio+e+quero+conversar." class="whatsapp-float" data-track="float-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
         <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
     <div class="lgpd-banner" id="lgpdBanner" role="dialog" aria-modal="true" aria-live="polite" aria-label="Aviso de privacidade" hidden>
-        <p>Este site usa armazenamento local e o Google Analytics para melhorar sua experiência e medir conversões. Os dados do formulário são usados só para responder ao seu pedido de orçamento.</p>
+        <p>Este site usa armazenamento local e o Google Analytics para medir visitas e cliques.</p>
         <button class="btn btn-primary lgpd-accept" id="lgpdAccept">Entendido</button>
     </div>
 

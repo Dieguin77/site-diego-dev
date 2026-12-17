@@ -6,11 +6,11 @@
 ![GitHub Pages](https://img.shields.io/badge/hosted-GitHub%20Pages-222?logo=github&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-Site comercial do Diego com três áreas de atuação, cada uma com página própria e captação de leads via WhatsApp:
+Portfólio do Diego Batista Gomes, desenvolvedor full stack júnior, com uma página de serviços e preços.
 
-- **Desenvolvimento** (`/`): landing pages, sites institucionais e sistemas web, com portfólio e preços
-- **Consórcio** (`/consorcio/`): tipos de consórcio, como funciona e pedido de simulação
-- **Curso de inglês** (`/ingles/`): objetivos, como funciona e contato para matrícula
+- **Portfólio** (`/`): sistemas web, sites de clientes, formação, tecnologias, avaliações e currículo
+- **Serviços** (`/servicos.html`): o que é oferecido, preços, dúvidas e formulário que abre o WhatsApp
+- **Consórcio** (`/consorcio/`) e **Curso de inglês** (`/ingles/`): páginas próprias, fora do menu principal
 
 ## 🌐 Projeto Online
 
@@ -18,15 +18,12 @@ https://diegodev.dev.br
 
 ## Funcionalidades
 
-- **Landing page orientada a conversão**, com múltiplas chamadas para ação (WhatsApp) ao longo da página
-- **Teste A/B da seção hero** (headline, subheadline e CTA), com variante persistida por visitante via `localStorage`
-- **Rastreamento de conversão** (cliques em CTA, cliques no WhatsApp, envio do formulário) integrado ao Google Analytics 4 (`gtag.js`), com histórico local de eventos como fallback
-- **Formulário de contato sem back-end**: monta a mensagem a partir dos dados preenchidos e abre o WhatsApp diretamente com o texto pronto
-- **Portfólio de projetos reais entregues**, com link direto para cada site em produção
-- **FAQ em acordeão**, navegação com scroll-spy, barra de progresso de leitura e animações de entrada via `IntersectionObserver`
-- **SEO técnico**: dados estruturados JSON-LD (`Organization`, `WebSite`, `FAQPage`), Open Graph, Twitter Cards, `sitemap.xml` e `robots.txt`
-- **Banner de consentimento (LGPD)** para uso de armazenamento local
-- **Acessibilidade**: skip link, `aria-label`/`aria-expanded` nos componentes interativos, respeita `prefers-reduced-motion`
+- Cartões de projeto com print, tecnologias, link para o site no ar e para o código
+- Currículo em PDF para baixar
+- Formulário sem back-end próprio: monta a mensagem e abre o WhatsApp, com cópia por e-mail via FormSubmit
+- Eventos de clique e envio no Google Analytics 4, com consentimento (LGPD)
+- SEO: dados estruturados JSON-LD, Open Graph, `sitemap.xml` e `robots.txt`
+- Acessibilidade: link para pular ao conteúdo, navegação por teclado e respeito a `prefers-reduced-motion`
 
 ## Tecnologias
 
@@ -37,18 +34,20 @@ https://diegodev.dev.br
 ## Estrutura do Projeto
 
 ```
-├── index.html          # Página principal (Desenvolvimento)
-├── consorcio/index.html  # Página de consórcio
-├── ingles/index.html     # Página do curso de inglês
-├── servicos.html         # Redireciona para #servicos
+├── index.html             # Portfólio
+├── servicos.html          # Serviços, preços, dúvidas e formulário
+├── consorcio/index.html   # Página de consórcio
+├── ingles/index.html      # Página do curso de inglês
 ├── contato.html           # Redireciona para #contato
-├── script.js                # Menu mobile, teste A/B, tracking, FAQ, scroll-spy, formulário (as 3 páginas), LGPD
-├── style.css                  # Estilos, tokens visuais e animações
-├── tema-noite.css               # Tema visual atual (preto, vermelho e azul da logo)
-├── atividades.css               # Barra das 3 áreas, cartões de área e passo a passo
-├── imagem/                      # Screenshots dos projetos do portfólio e identidade visual
-├── sitemap.xml / robots.txt       # SEO
-└── CNAME                            # Domínio customizado do GitHub Pages
+├── script.js              # Menu, eventos, dúvidas, formulário e LGPD (todas as páginas)
+├── style.css              # Base
+├── tema-noite.css         # Tema visual atual
+├── atividades.css         # Barra das áreas (consórcio e inglês) e rodapé
+├── portfolio.css          # Cartões de projeto e seções do portfólio
+├── curriculo/             # PDF do currículo
+├── imagem/                # Identidade visual, foto e prints (imagem/projetos)
+├── sitemap.xml / robots.txt
+└── CNAME                  # Domínio do GitHub Pages
 ```
 
 ## Rodando Localmente
@@ -60,7 +59,7 @@ git clone https://github.com/Dieguin77/site-diego-dev.git
 cd site-diego-dev
 ```
 
-Abra `index.html` diretamente no navegador, ou sirva a pasta com qualquer servidor estático (ex.: `npx serve .`).
+Sirva a pasta com um servidor estático, por exemplo `npx serve .` (os links entre pastas não funcionam abrindo o arquivo direto).
 
 ## Licença
 

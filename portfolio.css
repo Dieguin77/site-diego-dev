@@ -1,0 +1,178 @@
+/* =========================================================
+   Componentes da página inicial (portfólio). Carregado depois
+   do style.css, do tema-noite.css e do atividades.css.
+   ========================================================= */
+
+.link-texto {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- Primeira tela ---------- */
+.inicio-grade {
+    display: grid;
+    gap: 28px;
+}
+
+.inicio-foto {
+    order: -1;
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.inicio-local {
+    margin-top: 18px;
+    color: var(--muted);
+}
+
+@media (min-width: 860px) {
+    .inicio-grade {
+        grid-template-columns: 1fr 320px;
+        gap: 56px;
+        align-items: center;
+    }
+
+    .inicio-foto {
+        order: 0;
+        max-width: none;
+    }
+}
+
+/* ---------- Cartões de projeto ---------- */
+.projetos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.projeto {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.projeto > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 1px solid var(--line);
+}
+
+.projeto-texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+}
+
+.projeto h3 { font-size: 1.15rem; }
+.projeto p { color: var(--muted); }
+.projeto .projeto-nota { font-size: 0.85rem; }
+
+.projeto-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+}
+
+.projeto-tags li {
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #c9ccd2;
+}
+
+.projeto-links {
+    display: flex;
+    gap: 20px;
+    margin-top: auto;
+    padding-top: 6px;
+    font-weight: 800;
+}
+
+.projeto-links a {
+    color: var(--primary);
+    padding: 6px 0;
+}
+
+.projeto-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (min-width: 700px) {
+    .projeto { width: calc(50% - 8px); }
+}
+
+@media (min-width: 1040px) {
+    .projetos-tres .projeto { width: calc(33.333% - 11px); }
+}
+
+/* ---------- Sobre e formação ---------- */
+.sobre-grade {
+    display: grid;
+    gap: 32px;
+}
+
+.sobre-grade h2 { margin-bottom: 14px; }
+.sobre-grade p { color: var(--muted); max-width: 62ch; }
+.sobre-grade p + p { margin-top: 12px; }
+.sobre-grade .eyebrow { color: #c9ccd2; }
+
+.formacao h3 { margin-bottom: 12px; }
+.formacao ul { list-style: none; }
+
+.formacao li {
+    display: grid;
+    gap: 2px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+.formacao span { color: var(--muted); font-size: 0.9rem; }
+
+@media (min-width: 860px) {
+    .sobre-grade {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 56px;
+    }
+}
+
+/* ---------- Tecnologias ---------- */
+.grupos {
+    display: grid;
+    gap: 22px;
+}
+
+.grupo h3 { font-size: 1rem; margin-bottom: 10px; }
+
+@media (min-width: 700px) {
+    .grupos { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Contato em linha ---------- */
+.contatos-linha {
+    display: grid;
+    gap: 12px;
+}
+
+@media (min-width: 700px) {
+    .contatos-linha { grid-template-columns: repeat(2, 1fr); }
+}
