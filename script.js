@@ -21,40 +21,7 @@ function initMobileMenu() {
     });
 }
 
-function initHeroABTest() {
-    const headline = document.getElementById('heroHeadline');
-    const subheadline = document.getElementById('heroSubheadline');
-    const primaryCta = document.getElementById('heroPrimaryCta');
-
-    if (!headline || !subheadline || !primaryCta) return;
-
-    // Variant A é renderizada diretamente no HTML, sem manipulação de DOM para 50% dos visitantes.
-    // Apenas o variant B requer substituição, eliminando CLS para usuários do variant A.
-    const variantB = {
-        headline: 'Transformo seu site em uma <span>máquina de oportunidades</span> para o seu comercial.',
-        subheadline: 'Estratégia, UX e código de alta performance trabalhando para gerar contatos qualificados com previsibilidade.',
-        cta: 'Quero atrair mais clientes'
-    };
-
-    const storageKey = 'lp_ab_variant_hero';
-    let variant = localStorage.getItem(storageKey);
-
-    if (!variant) {
-        variant = Math.random() < 0.5 ? 'A' : 'B';
-        localStorage.setItem(storageKey, variant);
-    }
-
-    if (variant === 'B') {
-        headline.innerHTML = variantB.headline;
-        subheadline.textContent = variantB.subheadline;
-        primaryCta.textContent = variantB.cta;
-    }
-
-    primaryCta.setAttribute('data-ab-variant', variant);
-}
-
 function trackEvent(eventName, metadata = {}) {
-    metadata = { ab_variant: localStorage.getItem('lp_ab_variant_hero') || 'NA', ...metadata };
     const payload = {
         event: eventName,
         timestamp: new Date().toISOString(),
@@ -80,8 +47,7 @@ function initConversionTracking() {
             trackEvent('cta_click', {
                 cta_id: node.getAttribute('data-track'),
                 cta_text: (node.textContent || '').trim(),
-                cta_href: node.getAttribute('href') || '',
-                ab_variant: node.getAttribute('data-ab-variant') || localStorage.getItem('lp_ab_variant_hero') || 'NA'
+                cta_href: node.getAttribute('href') || ''
             });
         });
     });
@@ -217,43 +183,6 @@ function initPointerEffects() {
     });
 }
 
-function initCounters() {
-    const counters = document.querySelectorAll('.metric-number');
-    if (!counters.length) return;
-
-    const animate = (counter) => {
-        const target = Number(counter.dataset.target) || 0;
-        let current = 0;
-        const duration = 1300;
-        const stepTime = 16;
-        const increment = Math.max(1, Math.round((target * stepTime) / duration));
-
-        const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-                counter.textContent = String(target);
-                clearInterval(timer);
-                return;
-            }
-            counter.textContent = String(current);
-        }, stepTime);
-    };
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    animate(entry.target);
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.4 }
-    );
-
-    counters.forEach((counter) => observer.observe(counter));
-}
-
 function initFAQ() {
     const items = document.querySelectorAll('.faq-item');
     if (!items.length) return;
@@ -351,8 +280,7 @@ function sendLeadByEmail(area, campos, nome) {
             _template: 'table',
             _captcha: 'false',
             'Área': area,
-            ...respostas,
-            'Versão do teste A/B': localStorage.getItem('lp_ab_variant_hero') || 'NA'
+            ...respostas
         }),
         keepalive: true
     }).catch(() => {});
@@ -474,11 +402,9 @@ function initLGPD() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
-    initHeroABTest();
     initReveal();
     initScrollProgress();
     initPointerEffects();
-    initCounters();
     initFAQ();
     initSmoothScrollAndSpy();
     initConversionTracking();
