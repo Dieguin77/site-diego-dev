@@ -17,6 +17,7 @@ function initMobileMenu() {
             menuToggle.classList.remove('active');
             mobileMenu.classList.remove('active');
             menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menu');
         });
     });
 }
@@ -29,10 +30,16 @@ function trackEvent(eventName, metadata = {}) {
         ...metadata
     };
 
-    const historyKey = 'lp_conversion_events';
-    const existing = JSON.parse(localStorage.getItem(historyKey) || '[]');
-    existing.push(payload);
-    localStorage.setItem(historyKey, JSON.stringify(existing.slice(-100)));
+    // O histórico local é opcional: se o navegador bloquear o armazenamento,
+    // o formulário e os links precisam continuar funcionando.
+    try {
+        const historyKey = 'lp_conversion_events';
+        const existing = JSON.parse(localStorage.getItem(historyKey) || '[]');
+        existing.push(payload);
+        localStorage.setItem(historyKey, JSON.stringify(existing.slice(-100)));
+    } catch (error) {
+        // Sem histórico nesta visita.
+    }
 
     if (typeof gtag === 'function') {
         gtag('event', eventName, metadata);
@@ -229,7 +236,8 @@ function initSmoothScrollAndSpy() {
     const sections = Array.from(document.querySelectorAll('main section[id]'));
     const navLinks = Array.from(document.querySelectorAll('.desktop-nav a'));
 
-    // Offsets cacheados (recalculados só em resize) para não ler layout em todo scroll.
+    // Offsets cacheados para não ler layout em todo scroll. São recalculados quando a
+    // altura da página muda (fontes e imagens carregando, dúvida aberta, tela girando).
     let offsets = [];
     const measure = () => {
         offsets = sections.map((section) => ({ id: section.id, top: section.offsetTop }));
@@ -241,6 +249,9 @@ function initSmoothScrollAndSpy() {
         offsets.forEach((section) => {
             if (position >= section.top) activeId = section.id;
         });
+        // A última seção pode não chegar ao topo: no fim da página, ela é a ativa.
+        const noFim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        if (noFim && offsets.length) activeId = offsets[offsets.length - 1].id;
         navLinks.forEach((link) => {
             link.classList.toggle('active', (link.getAttribute('href') || '') === `#${activeId}`);
         });
@@ -255,9 +266,33 @@ function initSmoothScrollAndSpy() {
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => { measure(); updateSpy(); }, { passive: true });
-    measure();
-    updateSpy();
+    const remeasure = () => { measure(); updateSpy(); };
+    window.addEventListener('resize', remeasure, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
+    remeasure();
+}
+
+// Quem chega por um link direto (ex.: servicos.html#precos) é rolado antes de as fontes
+// carregarem, e a página muda de altura. Enquanto ela assenta, reposiciona na seção,
+// a menos que a pessoa já tenha agido.
+function initAnchorFix() {
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    // Ao recarregar ou voltar, o navegador restaura a posição em que a pessoa estava.
+    if (!target || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+    if (!('ResizeObserver' in window)) return;
+
+    let interagiu = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((type) => {
+        window.addEventListener(type, () => { interagiu = true; }, { once: true, passive: true });
+    });
+
+    const ajustar = () => { if (!interagiu) target.scrollIntoView(); };
+    const observador = new ResizeObserver(ajustar);
+    observador.observe(document.body);
+    window.addEventListener('load', () => {
+        ajustar();
+        setTimeout(() => observador.disconnect(), 3000);
+    }, { once: true });
 }
 
 // Cópia do lead por e-mail (FormSubmit), para não depender do visitante enviar a mensagem no WhatsApp.
@@ -305,10 +340,30 @@ function initLeadForm() {
 
     const requiredIds = ['nome', 'telefone'];
 
+    // Aviso visível sob o campo: só a borda vermelha não explica o que falta.
+    const mostrarErro = (input, texto) => {
+        let aviso = document.getElementById(`${input.id}Erro`);
+        if (!aviso) {
+            aviso = document.createElement('p');
+            aviso.id = `${input.id}Erro`;
+            aviso.className = 'campo-erro';
+            input.after(aviso);
+        }
+        aviso.textContent = texto;
+        input.classList.add('input-error');
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', aviso.id);
+    };
+
+    const limparErro = (input) => {
+        input.classList.remove('input-error');
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+        document.getElementById(`${input.id}Erro`)?.remove();
+    };
+
     requiredIds.forEach((id) => {
-        document.getElementById(id)?.addEventListener('input', (e) => {
-            e.target.classList.remove('input-error');
-        });
+        document.getElementById(id)?.addEventListener('input', (e) => limparErro(e.target));
     });
 
     const announcer = document.getElementById('formAnnouncer');
@@ -325,8 +380,18 @@ function initLeadForm() {
         const missing = [];
         if (!nome) { document.getElementById('nome')?.classList.add('input-error'); valid = false; missing.push('nome'); }
         if (!telefone) { document.getElementById('telefone')?.classList.add('input-error'); valid = false; missing.push('WhatsApp'); }
+
+        // Fixo ou celular com DDD têm pelo menos 10 dígitos.
+        let avisoTelefone = '';
+        if (telefone && telefone.replace(/\D/g, '').length < 10) {
+            avisoTelefone = 'Informe o WhatsApp com DDD, por exemplo (33) 9 9999-9999.';
+            mostrarErro(document.getElementById('telefone'), avisoTelefone);
+            valid = false;
+        }
+
         if (!valid) {
-            if (announcer) announcer.textContent = 'Preencha os campos obrigatórios: ' + missing.join(' e ') + '.';
+            const faltando = missing.length ? 'Preencha os campos obrigatórios: ' + missing.join(' e ') + '.' : '';
+            if (announcer) announcer.textContent = [faltando, avisoTelefone].filter(Boolean).join(' ');
             return;
         }
         if (announcer) announcer.textContent = '';
@@ -356,13 +421,10 @@ function initLeadForm() {
             const originalHTML = submitBtn.innerHTML;
             submitBtn.disabled = true;
             submitBtn.classList.add('btn-success');
-            const successText = form.dataset.successText || 'Proposta enviada! Verifique seu WhatsApp';
+            // A mensagem só segue quando a pessoa toca em enviar no WhatsApp: não dizer que já foi.
+            const successText = form.dataset.successText || 'Pronto! Agora é só enviar a mensagem no WhatsApp';
             submitBtn.innerHTML = `<i class="fas fa-check" aria-hidden="true"></i> ${successText}`;
-            if (announcer) {
-                announcer.textContent = form.dataset.successText
-                    ? `${successText}.`
-                    : 'Proposta enviada com sucesso! Verifique seu WhatsApp em instantes.';
-            }
+            if (announcer) announcer.textContent = `${successText}.`;
             setTimeout(() => {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('btn-success');
@@ -379,14 +441,11 @@ function initLGPD() {
     if (!banner || !acceptBtn) return;
 
     if (!localStorage.getItem('lgpd_accepted')) {
-        setTimeout(() => {
-            banner.hidden = false;
-            acceptBtn.focus();
-        }, 2000);
+        // O aviso não puxa o foco: quem está digitando não pode aceitar sem querer.
+        setTimeout(() => { banner.hidden = false; }, 2000);
     }
 
     banner.addEventListener('keydown', (e) => {
-        if (e.key === 'Tab') { e.preventDefault(); acceptBtn.focus(); }
         // Esc só fecha o aviso nesta visita. Aceitar de verdade é clicar em "Entendido".
         if (e.key === 'Escape') { banner.hidden = true; }
     });
@@ -407,6 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initPointerEffects();
     initFAQ();
     initSmoothScrollAndSpy();
+    initAnchorFix();
     initConversionTracking();
     initLeadForm();
     initLGPD();

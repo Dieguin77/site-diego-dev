@@ -794,6 +794,12 @@ h1 span {
     box-shadow: 0 0 0 3px rgba(255, 90, 100, 0.12);
 }
 
+.campo-erro {
+    color: var(--red-text, #ff6b73);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
 .lead-form textarea {
     resize: vertical;
     min-height: 100px;
@@ -1181,8 +1187,11 @@ h1 span {
 }
 
 .faq-answer p { padding: 0 18px 16px; }
-.faq-item.active .faq-answer { max-height: 220px; }
+.faq-item.active .faq-answer { max-height: 480px; }
 .faq-item.active .faq-question i { transform: rotate(45deg); }
+
+/* Links com âncora param abaixo do cabeçalho fixo */
+main section[id] { scroll-margin-top: 84px; }
 
 .site-footer {
     padding: 36px 0 26px;
@@ -1352,6 +1361,14 @@ h1 span {
     .featured-project-content { padding: 40px 36px; }
 
     .section { padding: 94px 0; }
+}
+
+/* Telas entre 860 e 939 px: menu mais junto, para não quebrar em duas linhas */
+.desktop-nav a,
+.btn-header { white-space: nowrap; }
+
+@media (min-width: 860px) and (max-width: 939px) {
+    .desktop-nav { gap: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
